@@ -3,190 +3,286 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
-content="width=device-width,initial-scale=1">
-<title>TERMINAL VISION</title>
+content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+
+<title>TERMINAL VISION 2.0</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-background:#080808;
-color:#ff4545;
-font-family:monospace;
-text-align:center
+:root {
+  --accent: #ff4545;
+  --background: #080808;
+  --panel: #171010;
+  --text: #ffe1e1;
 }
-h1{font-size:23px;letter-spacing:3px}
-#screen{
-position:relative;
-width:100%;
-height:70vh;
-background:#160606;
-overflow:hidden
+
+* {
+  box-sizing: border-box;
 }
-video,canvas{
-position:absolute;
-width:100%;
-height:100%;
-left:0;
-top:0
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--accent);
+  font-family: Consolas, monospace;
 }
-video{object-fit:contain}
-canvas{pointer-events:none}
-#filter{
-position:absolute;
-inset:0;
-background:rgba(255,0,0,.13);
-pointer-events:none
+
+header {
+  padding: 14px;
+  background: #110909;
+  border-bottom: 1px solid var(--accent);
 }
-#cross{
-position:absolute;
-left:50%;
-top:50%;
-transform:translate(-50%,-50%);
-width:60px;
-height:60px;
-border:1px solid red;
-border-radius:50%;
-pointer-events:none
+
+h1 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: 2px;
 }
-button{
-background:#4b0808;
-color:white;
-border:1px solid red;
-padding:15px;
-margin:8px;
-border-radius:6px;
-font-weight:bold
+
+.subtitle {
+  margin-top: 5px;
+  font-size: 11px;
+  opacity: .8;
 }
-#status{padding:12px}
+
+.system-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 11px;
+  gap: 8px;
+}
+
+#screen {
+  position: relative;
+  width: 100%;
+  height: 58dvh;
+  min-height: 320px;
+  background: #050505;
+  overflow: hidden;
+}
+
+#video,
+#photo,
+#overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#video,
+#photo {
+  object-fit: contain;
+}
+
+#photo {
+  display: none;
+}
+
+#overlay {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+#filter {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255, 0, 0, .12);
+}
+
+#crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 65px;
+  height: 65px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: .7;
+}
+
+#crosshair::before,
+#crosshair::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+}
+
+#crosshair::before {
+  width: 105px;
+  height: 1px;
+  left: -21px;
+  top: 32px;
+}
+
+#crosshair::after {
+  height: 105px;
+  width: 1px;
+  left: 32px;
+  top: -21px;
+}
+
+#scanline {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 15px var(--accent);
+  opacity: .5;
+  pointer-events: none;
+  animation: scan 4s linear infinite;
+}
+
+@keyframes scan {
+  from { top: 0; }
+  to { top: 100%; }
+}
+
+.hud {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  pointer-events: none;
+  text-shadow: 0 1px 4px black;
+}
+
+#status {
+  padding: 12px;
+  background: var(--panel);
+  border-top: 1px solid var(--accent);
+  font-size: 12px;
+  min-height: 42px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 12px;
+}
+
+button,
+.file-button {
+  padding: 13px 7px;
+  border: 1px solid var(--accent);
+  border-radius: 7px;
+  background: #3a1414;
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .45;
+}
+
+.file-button input {
+  display: none;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid white;
+}
+
+.panel {
+  margin: 10px;
+  padding: 13px;
+  background: var(--panel);
+  border: 1px solid #663333;
+  border-radius: 8px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.stat {
+  background: #100909;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 21px;
+  margin-top: 5px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+#history {
+  max-height: 190px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+#objectInfo {
+  line-height: 1.7;
+  font-size: 12px;
+}
+
+footer {
+  padding: 15px;
+  text-align: center;
+  font-size: 10px;
+  opacity: .7;
+}
+
+@media(prefers-reduced-motion: reduce) {
+  #scanline {
+    animation: none;
+    top: 50%;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<h1>TERMINAL VISION</h1>
-<p>S24 EDITION // AI SCANNER</p>
+<header>
+  <h1>◉ TERMINAL VISION 2.0</h1>
+
+  <div class="subtitle">
+    SYSTÈME D'ANALYSE VISUELLE // ÉDITION S24
+  </div>
+
+  <div class="system-info">
+    <span id="clock">--:--:--</span>
+    <span id="battery">BATTERIE : --</span>
+    <span id="performance">ANALYSE : --</span>
+  </div>
+</header>
 
 <div id="screen">
-<video id="video" autoplay muted playsinline></video>
-<div id="filter"></div>
-<canvas id="overlay"></canvas>
-<div id="cross"></div>
-</div>
 
-<p id="status">SYSTEM READY</p>
-
-<button onclick="start()">ACTIVER CAMÉRA</button>
-<button onclick="stop()">ARRÊTER</button>
-
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
-
-<script>
-const video=document.getElementById("video");
-const canvas=document.getElementById("overlay");
-const ctx=canvas.getContext("2d");
-const statusBox=document.getElementById("status");
-
-let model=null;
-let stream=null;
-let active=false;
-
-async function start(){
-try{
-statusBox.textContent="CHARGEMENT IA...";
-
-if(!model){
-model=await cocoSsd.load({
-base:"lite_mobilenet_v2"
-});
-}
-
-stream=await navigator.mediaDevices.getUserMedia({
-video:{facingMode:"environment"},
-audio:false
-});
-
-video.srcObject=stream;
-await video.play();
-
-active=true;
-statusBox.textContent="SCANNER ACTIF";
-detect();
-
-}catch(e){
-statusBox.textContent="ERREUR : "+e.message;
-}
-}
-
-async function detect(){
-if(!active)return;
-
-if(video.readyState>=2){
-try{
-const objects=await model.detect(video);
-
-const w=canvas.clientWidth;
-const h=canvas.clientHeight;
-const d=window.devicePixelRatio||1;
-
-canvas.width=w*d;
-canvas.height=h*d;
-ctx.setTransform(d,0,0,d,0,0);
-ctx.clearRect(0,0,w,h);
-
-const vw=video.videoWidth;
-const vh=video.videoHeight;
-const scale=Math.min(w/vw,h/vh);
-const ox=(w-vw*scale)/2;
-const oy=(h-vh*scale)/2;
-
-objects.forEach(obj=>{
-const [x,y,bw,bh]=obj.bbox;
-
-const px=ox+x*scale;
-const py=oy+y*scale;
-
-ctx.strokeStyle="#ff3030";
-ctx.lineWidth=2;
-ctx.strokeRect(
-px,py,bw*scale,bh*scale
-);
-
-ctx.fillStyle="#ff5555";
-ctx.font="bold 15px monospace";
-
-ctx.fillText(
-obj.class.toUpperCase()+" "+
-Math.round(obj.score*100)+"%",
-px,Math.max(15,py-5)
-);
-});
-
-statusBox.textContent=
-"OBJETS DÉTECTÉS : "+objects.length;
-
-}catch(e){
-statusBox.textContent="ERREUR IA : "+e.message;
-}
-}
-
-if(active)setTimeout(detect,350);
-}
-
-function stop(){
-active=false;
-
-if(stream){
-stream.getTracks().forEach(t=>t.stop());
-stream=null;
-}
-
-video.srcObject=null;
-ctx.clearRect(0,0,canvas.width,canvas.height);
-statusBox.textContent="SCANNER ARRÊTÉ";
-}
-</script>
-
-</body>
-</html>
+  <video id="video" autoplay muted playsinline></video

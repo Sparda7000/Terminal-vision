@@ -2,287 +2,273 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
-content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080808">
-
-<title>TERMINAL VISION 2.0</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TERMINAL VISION 2.1</title>
 <style>
-:root {
-  --accent: #ff4545;
-  --background: #080808;
-  --panel: #171010;
-  --text: #ffe1e1;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--accent);
-  font-family: Consolas, monospace;
-}
-
-header {
-  padding: 14px;
-  background: #110909;
-  border-bottom: 1px solid var(--accent);
-}
-
-h1 {
-  margin: 0;
-  font-size: 22px;
-  letter-spacing: 2px;
-}
-
-.subtitle {
-  margin-top: 5px;
-  font-size: 11px;
-  opacity: .8;
-}
-
-.system-info {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 12px;
-  font-size: 11px;
-  gap: 8px;
-}
-
-#screen {
-  position: relative;
-  width: 100%;
-  height: 58dvh;
-  min-height: 320px;
-  background: #050505;
-  overflow: hidden;
-}
-
-#video,
-#photo,
-#overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-#video,
-#photo {
-  object-fit: contain;
-}
-
-#photo {
-  display: none;
-}
-
-#overlay {
-  pointer-events: auto;
-  touch-action: manipulation;
-}
-
-#filter {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: rgba(255, 0, 0, .12);
-}
-
-#crosshair {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 65px;
-  height: 65px;
-  border: 1px solid var(--accent);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  opacity: .7;
-}
-
-#crosshair::before,
-#crosshair::after {
-  content: "";
-  position: absolute;
-  background: var(--accent);
-}
-
-#crosshair::before {
-  width: 105px;
-  height: 1px;
-  left: -21px;
-  top: 32px;
-}
-
-#crosshair::after {
-  height: 105px;
-  width: 1px;
-  left: 32px;
-  top: -21px;
-}
-
-#scanline {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 2px;
-  background: var(--accent);
-  box-shadow: 0 0 15px var(--accent);
-  opacity: .5;
-  pointer-events: none;
-  animation: scan 4s linear infinite;
-}
-
-@keyframes scan {
-  from { top: 0; }
-  to { top: 100%; }
-}
-
-.hud {
-  position: absolute;
-  left: 12px;
-  right: 12px;
-  top: 12px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 11px;
-  pointer-events: none;
-  text-shadow: 0 1px 4px black;
-}
-
-#status {
-  padding: 12px;
-  background: var(--panel);
-  border-top: 1px solid var(--accent);
-  font-size: 12px;
-  min-height: 42px;
-}
-
-.controls {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  padding: 12px;
-}
-
-button,
-.file-button {
-  padding: 13px 7px;
-  border: 1px solid var(--accent);
-  border-radius: 7px;
-  background: #3a1414;
-  color: white;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: bold;
-  text-align: center;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: .45;
-}
-
-.file-button input {
-  display: none;
-}
-
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid white;
-}
-
-.panel {
-  margin: 10px;
-  padding: 13px;
-  background: var(--panel);
-  border: 1px solid #663333;
-  border-radius: 8px;
-}
-
-.panel h2 {
-  margin: 0 0 12px;
-  font-size: 15px;
-}
-
-.stat-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-
-.stat {
-  background: #100909;
-  padding: 10px;
-  border-radius: 5px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 21px;
-  margin-top: 5px;
-}
-
-label {
-  display: block;
-  margin-bottom: 8px;
-}
-
-input[type="range"] {
-  width: 100%;
-  accent-color: var(--accent);
-}
-
-#history {
-  max-height: 190px;
-  overflow-y: auto;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-#objectInfo {
-  line-height: 1.7;
-  font-size: 12px;
-}
-
-footer {
-  padding: 15px;
-  text-align: center;
-  font-size: 10px;
-  opacity: .7;
-}
-
-@media(prefers-reduced-motion: reduce) {
-  #scanline {
-    animation: none;
-    top: 50%;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#ff5555;font:13px monospace}
+header{padding:14px;background:#170909;border-bottom:1px solid currentColor}
+h1{font-size:21px;margin:0 0 8px;letter-spacing:2px}
+#screen{position:relative;height:55vh;min-height:300px;background:black;overflow:hidden}
+video,canvas{position:absolute;width:100%;height:100%;left:0;top:0}
+video{object-fit:contain}
+canvas{pointer-events:none}
+#filter{position:absolute;inset:0;background:#ff000020;pointer-events:none}
+#cross{position:absolute;top:50%;left:50%;width:60px;height:60px;border:1px solid currentColor;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+#scan{position:absolute;width:100%;height:2px;background:currentColor;box-shadow:0 0 12px currentColor;animation:move 4s linear infinite;pointer-events:none}
+@keyframes move{from{top:0}to{top:100%}}
+#status{padding:12px;background:#200b0b}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+button{background:#481414;color:white;border:1px solid #ff5555;border-radius:7px;padding:13px 5px;font-weight:bold}
+.panel{margin:10px;padding:12px;border:1px solid #773333;border-radius:8px;background:#160d0d}
+input{width:100%;accent-color:#ff5555}
+#history{max-height:120px;overflow:auto;line-height:1.7}
+small{opacity:.8}
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>◉ TERMINAL VISION 2.0</h1>
-
-  <div class="subtitle">
-    SYSTÈME D'ANALYSE VISUELLE // ÉDITION S24
-  </div>
-
-  <div class="system-info">
-    <span id="clock">--:--:--</span>
-    <span id="battery">BATTERIE : --</span>
-    <span id="performance">ANALYSE : --</span>
-  </div>
+<h1>◉ TERMINAL VISION 2.1</h1>
+<div>SYSTÈME D'ANALYSE VISUELLE // S24</div>
+<p id="clock">--:--:--</p>
 </header>
 
 <div id="screen">
+<video id="video" autoplay muted playsinline></video>
+<div id="filter"></div>
+<div id="cross"></div>
+<div id="scan"></div>
+<canvas id="overlay"></canvas>
+</div>
 
-  <video id="video" autoplay muted playsinline></video
+<div id="status">SYSTÈME PRÊT</div>
+
+<div class="controls">
+<button id="start">▶ CAMÉRA</button>
+<button id="stop">■ ARRÊTER</button>
+<button id="mode">◉ TERMINATOR</button>
+<button id="voice">🔊 VOIX OFF</button>
+<button id="capture">📸 CAPTURE</button>
+<button id="reset">↻ RESET</button>
+</div>
+
+<div class="panel">
+<b>⚙ SENSIBILITÉ</b>
+<p>Confiance minimale : <span id="level">45</span>%</p>
+<input id="threshold" type="range" min="20" max="90" value="45">
+</div>
+
+<div class="panel">
+<b>📊 ANALYSE</b>
+<p>Objets visibles : <span id="visible">0</span></p>
+<p>Détections cumulées : <span id="total">0</span></p>
+<p>Mode : <span id="modeName">TERMINATOR</span></p>
+</div>
+
+<div class="panel">
+<b>📡 HISTORIQUE</b>
+<div id="history">Aucune détection.</div>
+</div>
+
+<div class="panel">
+<small>IA locale COCO-SSD. Les résultats sont indicatifs. Le mode nocturne est un filtre visuel, pas une caméra infrarouge.</small>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js"></script>
+
+<script>
+const $=id=>document.getElementById(id);
+const video=$("video"),canvas=$("overlay"),ctx=canvas.getContext("2d");
+const fr={
+person:"Personne",bicycle:"Vélo",car:"Voiture",motorcycle:"Moto",
+airplane:"Avion",bus:"Bus",train:"Train",truck:"Camion",boat:"Bateau",
+bird:"Oiseau",cat:"Chat",dog:"Chien",horse:"Cheval",sheep:"Mouton",
+cow:"Vache",elephant:"Éléphant",bear:"Ours",zebra:"Zèbre",
+giraffe:"Girafe",backpack:"Sac à dos",umbrella:"Parapluie",
+handbag:"Sac",suitcase:"Valise",bottle:"Bouteille",cup:"Tasse",
+fork:"Fourchette",knife:"Couteau",spoon:"Cuillère",bowl:"Bol",
+banana:"Banane",apple:"Pomme",sandwich:"Sandwich",orange:"Orange",
+pizza:"Pizza",cake:"Gâteau",chair:"Chaise",couch:"Canapé",
+bed:"Lit",toilet:"Toilettes",tv:"Télévision",laptop:"Ordinateur",
+mouse:"Souris",remote:"Télécommande",keyboard:"Clavier",
+"cell phone":"Téléphone",microwave:"Micro-ondes",oven:"Four",
+refrigerator:"Réfrigérateur",book:"Livre",clock:"Horloge",
+vase:"Vase",scissors:"Ciseaux","teddy bear":"Peluche",
+"potted plant":"Plante","dining table":"Table"
+};
+const modes=[
+["TERMINATOR","#ff5555","#ff000020","none"],
+["NOCTURNE","#55ff88","#00ff0020","brightness(1.5) grayscale(1)"],
+["ANALYSE","#55bbff","#0066ff20","contrast(1.3)"],
+["NORMAL","#ffcc66","transparent","none"],
+["SPECTRAL","#bb77ff","#9900ff20","hue-rotate(60deg)"],
+["CONTRASTE","#ffffff","transparent","grayscale(1) contrast(2)"]
+];
+let model=null,stream=null,active=false,busy=false;
+let modeIndex=0,voice=false,threshold=.45,total=0;
+let previous=new Set(),history=[],lastSpeech=0,lastResults=[];
+let timer=null;
+
+function status(s){$("status").textContent=s}
+function translate(s){return fr[s]||s}
+function clock(){$("clock").textContent=new Date().toLocaleTimeString("fr-BE")}
+clock();setInterval(clock,1000);
+
+async function loadAI(){
+if(model)return true;
+status("CHARGEMENT DE L'IA...");
+try{
+if(!window.cocoSsd)throw Error("Connexion Internet nécessaire");
+model=await cocoSsd.load({base:"lite_mobilenet_v2"});
+return true;
+}catch(e){status("ERREUR IA : "+e.message);return false}
+}
+
+async function start(){
+if(active)return;
+if(!await loadAI())return;
+if(!navigator.mediaDevices?.getUserMedia){
+status("CAMÉRA INDISPONIBLE : HTTPS REQUIS");return
+}
+try{
+stream=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:{ideal:"environment"}},audio:false
+});
+video.srcObject=stream;
+await video.play();
+active=true;
+status("SCANNER ACTIF");
+scan();
+}catch(e){status("ERREUR CAMÉRA : "+e.message)}
+}
+
+function stop(){
+active=false;
+clearTimeout(timer);
+if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+video.srcObject=null;
+status("SCANNER ARRÊTÉ");
+}
+
+function draw(objects){
+const w=canvas.clientWidth,h=canvas.clientHeight;
+const d=devicePixelRatio||1;
+canvas.width=w*d;canvas.height=h*d;
+ctx.setTransform(d,0,0,d,0,0);
+ctx.clearRect(0,0,w,h);
+const vw=video.videoWidth,vh=video.videoHeight;
+if(!vw||!vh)return;
+const scale=Math.min(w/vw,h/vh);
+const ox=(w-vw*scale)/2,oy=(h-vh*scale)/2;
+ctx.strokeStyle=modes[modeIndex][1];
+ctx.fillStyle=modes[modeIndex][1];
+ctx.lineWidth=2;
+ctx.font="bold 14px monospace";
+objects.forEach(o=>{
+const [x,y,bw,bh]=o.bbox;
+const px=ox+x*scale,py=oy+y*scale;
+ctx.strokeRect(px,py,bw*scale,bh*scale);
+ctx.fillText(
+translate(o.class).toUpperCase()+" "+Math.round(o.score*100)+"%",
+px,Math.max(15,py-5)
+);
+});
+}
+
+async function scan(){
+if(!active)return;
+if(busy){timer=setTimeout(scan,350);return}
+busy=true;
+try{
+const objects=(await model.detect(video)).filter(o=>o.score>=threshold);
+lastResults=objects;
+draw(objects);
+$("visible").textContent=objects.length;
+const current=new Set(objects.map(o=>o.class));
+objects.forEach(o=>{
+if(!previous.has(o.class)){
+total++;
+const name=translate(o.class);
+history.unshift(new Date().toLocaleTimeString("fr-BE")+" : "+name);
+history=history.slice(0,30);
+$("history").textContent=history.join(" | ");
+if(voice&&Date.now()-lastSpeech>4000&&"speechSynthesis" in window){
+lastSpeech=Date.now();
+const msg=new SpeechSynthesisUtterance("Objet détecté : "+name);
+msg.lang="fr-FR";
+speechSynthesis.speak(msg);
+}
+}
+});
+previous=current;
+$("total").textContent=total;
+status("SCANNER ACTIF // "+objects.length+" OBJET(S)");
+}catch(e){status("ERREUR ANALYSE : "+e.message)}
+finally{
+busy=false;
+if(active)timer=setTimeout(scan,350);
+}
+}
+
+function changeMode(){
+modeIndex=(modeIndex+1)%modes.length;
+const m=modes[modeIndex];
+document.body.style.color=m[1];
+$("filter").style.background=m[2];
+video.style.filter=m[3];
+$("mode").textContent="◉ "+m[0];
+$("modeName").textContent=m[0];
+if(video.videoWidth)draw(lastResults);
+}
+
+function capture(){
+if(!video.videoWidth){status("AUCUNE IMAGE");return}
+const c=document.createElement("canvas");
+c.width=video.videoWidth;c.height=video.videoHeight;
+const x=c.getContext("2d");
+x.filter=modes[modeIndex][3];
+x.drawImage(video,0,0,c.width,c.height);
+x.filter="none";
+x.fillStyle=modes[modeIndex][2];
+x.fillRect(0,0,c.width,c.height);
+x.strokeStyle=modes[modeIndex][1];
+x.fillStyle=modes[modeIndex][1];
+x.lineWidth=3;
+x.font="bold 22px monospace";
+lastResults.forEach(o=>{
+const [a,b,w,h]=o.bbox;
+x.strokeRect(a,b,w,h);
+x.fillText(translate(o.class)+" "+Math.round(o.score*100)+"%",
+a,Math.max(24,b-8));
+});
+const a=document.createElement("a");
+a.download="TERMINAL_VISION_"+Date.now()+".png";
+a.href=c.toDataURL("image/png");
+a.click();
+status("CAPTURE ENREGISTRÉE");
+}
+
+$("start").onclick=start;
+$("stop").onclick=stop;
+$("mode").onclick=changeMode;
+$("capture").onclick=capture;
+$("voice").onclick=()=>{
+voice=!voice;
+$("voice").textContent="🔊 VOIX "+(voice?"ON":"OFF");
+};
+$("threshold").oninput=e=>{
+threshold=Number(e.target.value)/100;
+$("level").textContent=e.target.value;
+};
+$("reset").onclick=()=>{
+total=0;previous.clear();history=[];
+$("total").textContent="0";
+$("history").textContent="Aucune détection.";
+status("COMPTEURS RÉINITIALISÉS");
+};
+window.addEventListener("pagehide",stop);
+</script>
+</body>
+</html>
